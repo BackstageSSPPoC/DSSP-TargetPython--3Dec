@@ -1,0 +1,30 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: DSSP-TargetPython--3Dec
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+    backstage.io/kubernetes-id: DSSP-TargetPython--3Dec
+    sonarqube.org/project-key: dssp-targetpython--3dec
+    github.com/project-slug: BackstageSSPPoC/DSSP-TargetPython--3Dec
+    argocd/app-name: dssp-targetpython--3dec-dev
+    prometheus.io/rule: "kube_pod_status_phase{pod=~'dssp-targetpython--3dec.*'}|phase,kube_pod_container_status_restarts_total{pod=~'dssp-targetpython--3dec.*'}|container"
+    prometheus.io/alert: "KubePodCrashLooping,KubeDeploymentReplicasMismatch,KubePodNotReady,KubeContainerWaiting,KubeContainerOOMKilled,KubeDeploymentRolloutStuck"
+    prometheus.io/labels: "namespace=dev"
+    grafana/overview-dashboard: 'http://34.29.242.32/grafana/d/ffuuiuytw0f0gb/backstage-view?var-pod_prefix=dssp-targetpython--3dec&var-namespace=dev&kiosk' 
+  tags:
+    - python
+    - scaffolded
+spec:
+  type: service
+  lifecycle: Dev
+  owner: group:default/platform-team
+  system: dssp-platform
+  dependsOn:
+    - resource:default/github-actions
+    - resource:default/argocd
+    - resource:default/k8s-manifests
+    - resource:default/sonarqube
+    - resource:default/dockerhub-registry
+    - resource:default/prometheus
+    - resource:default/grafana
